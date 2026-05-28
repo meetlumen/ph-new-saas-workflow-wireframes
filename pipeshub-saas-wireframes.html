@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pipeshub SaaS · Wireframes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf6;
+      --ink: #2a2a2a;
+      --line: #8c8c8c;
+      --line-soft: #c8c8c8;
+      --placeholder: #ebebe5;
+      --placeholder-dark: #d4d4ce;
+      --green: #2da26a;
+      --green-soft: #d6efe2;
+      --amber: #d48a2c;
+      --amber-soft: #fbe6c5;
+      --red: #c64545;
+      --red-soft: #f4d4d4;
+      --violet: #7b58d0;
+      --violet-soft: #e3d8fa;
+      --blue: #4a7fc8;
+      --blue-soft: #d4e0f4;
+      --annotation: #888;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 0 0 80px;
+    }
+
+    nav.toc {
+      position: sticky; top: 0;
+      background: var(--bg);
+      border-bottom: 2px dashed var(--line-soft);
+      padding: 14px 32px;
+      display: flex; flex-wrap: wrap; gap: 8px 20px;
+      font-size: 13px; z-index: 10; font-weight: 500;
+    }
+    nav.toc a {
+      color: var(--ink); text-decoration: none;
+      border-bottom: 1px dotted var(--line); padding: 2px 0;
+    }
+    nav.toc a:hover { color: var(--green); border-color: var(--green); }
+
+    section.flow { padding: 40px 32px 16px; }
+    section.flow > h2 { font-size: 22px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
+    section.flow > p.flow-intro { font-size: 13px; color: #555; max-width: 900px; margin: 0 0 16px; font-weight: 400; }
+    .scroll-hint { font-size: 11px; color: #999; margin-bottom: 8px; font-weight: 500; }
+
+    .flow-strip {
+      display: flex; align-items: flex-start; gap: 0;
+      overflow-x: auto; padding: 12px 0 28px;
+      margin: 0 -32px; padding-left: 32px; padding-right: 32px;
+    }
+    .flow-strip::-webkit-scrollbar { height: 8px; }
+    .flow-strip::-webkit-scrollbar-track { background: var(--placeholder); border-radius: 4px; }
+    .flow-strip::-webkit-scrollbar-thumb { background: var(--line-soft); border-radius: 4px; }
+
+    .flow-screen { flex: 0 0 380px; display: flex; flex-direction: column; gap: 8px; }
+    .flow-screen.wide { flex: 0 0 480px; }
+    .flow-screen.xwide { flex: 0 0 720px; }
+
+    .screen-meta { display: flex; gap: 8px; align-items: baseline; }
+    .screen-num {
+      font-size: 11px; font-weight: 700;
+      color: var(--green); background: var(--green-soft);
+      padding: 1px 6px; border-radius: 3px; letter-spacing: 0.5px;
+    }
+    .screen-title { font-size: 13px; font-weight: 600; }
+    .annotation {
+      font-size: 11px; color: var(--annotation);
+      padding: 6px 8px; background: rgba(0,0,0,0.02);
+      border-left: 2px dashed var(--line-soft);
+      margin-top: 4px; line-height: 1.45;
+    }
+    /* evidence annotation — distinct from regular annotation */
+    .evidence {
+      font-size: 11px; color: #2a2a2a;
+      padding: 6px 8px; background: rgba(45, 162, 106, 0.05);
+      border-left: 2px solid var(--green);
+      margin-top: 4px; line-height: 1.45;
+      font-style: italic;
+    }
+    .evidence strong { font-style: normal; font-weight: 700; color: var(--green); margin-right: 4px; }
+
+    .flow-arrow {
+      flex: 0 0 90px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding-top: 130px; gap: 6px;
+    }
+    .flow-arrow svg { width: 70px; height: 24px; display: block; }
+    .arrow-label {
+      font-size: 11px; color: #888; text-align: center;
+      max-width: 90px; line-height: 1.3; font-weight: 500;
+    }
+    .flow-arrow.merge { padding-top: 200px; }
+    .flow-arrow.merge svg { height: 80px; }
+
+    .branch-stack { flex: 0 0 380px; display: flex; flex-direction: column; gap: 28px; }
+    .branch-stack.wide { flex: 0 0 480px; }
+
+    .frame {
+      border: 2px dashed var(--line); background: white;
+      border-radius: 8px; overflow: hidden; position: relative;
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.04);
+    }
+    .browser-bar {
+      background: var(--placeholder); height: 18px;
+      display: flex; align-items: center; padding: 0 8px; gap: 4px;
+      border-bottom: 1px dashed var(--line-soft);
+    }
+    .browser-bar::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--line-soft);
+      box-shadow: 10px 0 0 var(--line-soft), 20px 0 0 var(--line-soft);
+    }
+    .browser-bar .url {
+      flex: 1; background: white; border: 1px solid var(--line-soft);
+      border-radius: 8px; font-size: 9px; padding: 1px 8px;
+      color: #888; margin-left: 24px;
+    }
+
+    .app-shell { display: grid; grid-template-columns: 56px 1fr; min-height: 280px; }
+    .app-shell.with-right { grid-template-columns: 56px 1fr 140px; }
+    .app-shell.with-inbox { grid-template-columns: 56px 200px 1fr; }
+    .app-shell.canvas-mode { grid-template-columns: 56px 170px 1fr 170px; }
+
+    .sidebar {
+      background: #f4f4ee; border-right: 1px dashed var(--line-soft);
+      padding: 10px 6px; display: flex; flex-direction: column;
+      gap: 6px; align-items: stretch;
+    }
+    .sb-logo {
+      width: 100%; height: 28px;
+      background: var(--green-soft); border: 1px dashed var(--green);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: var(--green); margin-bottom: 4px;
+    }
+    .sb-item {
+      background: white; border: 1px dashed var(--line-soft);
+      border-radius: 4px; padding: 4px; font-size: 9px;
+      text-align: center; color: #555; min-height: 24px;
+      display: flex; align-items: center; justify-content: center; font-weight: 500;
+    }
+    .sb-item.active { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 700; }
+    .sb-item.badge { position: relative; }
+    .sb-item.badge::after {
+      content: '3'; background: var(--red); color: white;
+      font-size: 7px; padding: 0 3px; border-radius: 6px; margin-left: 2px; font-weight: 700;
+    }
+    .sb-spacer { flex: 1; }
+    .sb-org {
+      background: white; border: 1px dashed var(--line-soft);
+      border-radius: 4px; padding: 5px 4px; font-size: 8px;
+      text-align: center; color: #555; font-weight: 600;
+    }
+    .sb-org::before {
+      content: ''; display: inline-block; width: 10px; height: 10px;
+      background: var(--violet-soft); border: 1px solid var(--violet);
+      border-radius: 2px; margin-bottom: 2px;
+    }
+
+    .inbox-panel {
+      background: #f9f9f3; border-right: 1px dashed var(--line-soft);
+      padding: 10px 8px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .inbox-panel h4 {
+      margin: 0; font-size: 11px; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .inbox-tabs {
+      display: flex; gap: 4px; margin-top: 2px; margin-bottom: 6px;
+      border-bottom: 1px dashed var(--line-soft);
+    }
+    .inbox-tab {
+      padding: 3px 6px; font-size: 9px;
+      color: #888; font-weight: 600;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+    }
+    .inbox-tab.active { color: var(--ink); border-color: var(--ink); }
+    .inbox-row {
+      display: flex; gap: 5px; align-items: flex-start;
+      padding: 5px 4px; border-radius: 4px; font-size: 9px;
+      cursor: pointer; line-height: 1.3;
+    }
+    .inbox-row:hover { background: white; }
+    .inbox-row.unread { background: white; border: 1px dashed var(--line-soft); }
+    .inbox-row .icon { width: 10px; height: 10px; border-radius: 50%; background: var(--red); flex-shrink: 0; margin-top: 2px; }
+    .inbox-row .icon.info { background: var(--blue); }
+    .inbox-row .icon.warn { background: var(--amber); }
+    .inbox-row .icon.ok { background: var(--green); }
+    .inbox-row strong { font-weight: 700; }
+
+    .canvas { padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 260px; position: relative; }
+    .canvas.centered { align-items: center; justify-content: center; text-align: center; }
+
+    /* Pipeshub chrome (logo top center + user pill + footer) */
+    .ps-chrome {
+      display: flex; flex-direction: column;
+      min-height: 360px;
+    }
+    .ps-chrome-header {
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; padding: 10px 12px;
+    }
+    .ps-logo-wf {
+      width: 22px; height: 22px;
+      background: var(--green-soft);
+      border: 1px dashed var(--green);
+      border-radius: 4px;
+      grid-column: 2;
+      margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: var(--green); font-weight: 700;
+    }
+    .ps-user-pill {
+      font-size: 9px; display: flex; align-items: center; gap: 4px;
+      justify-self: end; color: #555; font-weight: 600;
+    }
+    .ps-user-pill .avatar {
+      width: 18px; height: 18px; background: var(--green-soft);
+      border: 1px dashed var(--green); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; color: var(--green); font-weight: 700;
+    }
+    .ps-chrome-body {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .ps-chrome-card {
+      width: 100%; max-width: 340px;
+      border: 1px dashed var(--line-soft);
+      border-radius: 6px;
+      padding: 16px;
+      background: #fbfbf7;
+    }
+    .ps-chrome-footer {
+      text-align: center; font-size: 8px; color: #999;
+      padding: 6px; border-top: 1px dashed var(--line-soft);
+    }
+    .step-pill {
+      font-size: 10px; font-weight: 600; color: #888;
+      margin-bottom: 4px;
+    }
+    .ps-q-title {
+      font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+    .ps-q-title .req { color: var(--red); font-weight: 700; }
+    .ps-q-sub {
+      font-size: 10px; color: #777; margin-bottom: 14px;
+    }
+    .ps-q-section { margin-bottom: 12px; }
+    .ps-q-label { font-size: 11px; font-weight: 600; margin-bottom: 4px; }
+    .ps-select {
+      border: 1px dashed var(--line); background: white;
+      border-radius: 4px; padding: 8px 10px;
+      font-size: 11px; color: #aaa;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ps-radio-option {
+      border: 1px dashed var(--line); background: white;
+      border-radius: 5px; padding: 8px 10px; margin-bottom: 5px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 10px;
+    }
+    .ps-radio-option.selected {
+      border-style: solid; border-color: var(--green);
+      background: var(--green-soft); color: var(--green); font-weight: 600;
+    }
+    .ps-radio-circle {
+      width: 12px; height: 12px;
+      border: 1px dashed var(--line-soft);
+      border-radius: 50%;
+      margin-left: auto; flex-shrink: 0;
+      background: white;
+    }
+    .ps-radio-option.selected .ps-radio-circle {
+      border-style: solid; border-color: var(--green);
+      background: white; position: relative;
+    }
+    .ps-radio-option.selected .ps-radio-circle::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 6px; height: 6px; background: var(--green); border-radius: 50%;
+    }
+    .ps-btn-continue {
+      background: var(--green); color: white;
+      padding: 10px; border-radius: 4px;
+      font-size: 12px; font-weight: 600; text-align: center;
+      margin-top: 12px;
+    }
+    .ps-url-preview {
+      font-size: 10px; color: #888;
+      padding: 6px 0; font-family: monospace;
+    }
+
+    .right-panel {
+      background: #f4f4ee; border-left: 1px dashed var(--line-soft);
+      padding: 8px; display: flex; flex-direction: column; gap: 8px; font-size: 9px;
+    }
+    .right-panel h4 {
+      margin: 0; font-size: 9px; font-weight: 700; color: #555;
+      text-transform: uppercase; letter-spacing: 0.6px;
+      border-bottom: 1px dashed var(--line-soft); padding-bottom: 3px;
+    }
+    .rp-section { display: flex; flex-direction: column; gap: 3px; }
+    .rp-line { font-size: 9px; color: #555; }
+    .rp-line.done::before { content: '✓ '; color: var(--green); font-weight: 700; }
+    .rp-line.cur::before { content: '⏳ '; }
+    .rp-line.wait::before { content: '⏸ '; color: var(--amber); }
+    .rp-line.err::before { content: '✗ '; color: var(--red); font-weight: 700; }
+    .rp-chip {
+      display: inline-block; background: white; border: 1px dashed var(--line-soft);
+      border-radius: 3px; padding: 1px 5px; font-size: 8px; margin: 1px 2px 1px 0;
+    }
+    .rp-chip.live { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+    .rp-chip.need { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+    .rp-mono { font-family: monospace; font-size: 8px; color: #444; }
+
+    .ph-bar { height: 6px; background: var(--placeholder); border-radius: 2px; width: 100%; }
+    .ph-bar.short { width: 60%; }
+    .ph-bar.tiny { width: 30%; }
+
+    .input-field {
+      border: 1px dashed var(--line); background: white;
+      border-radius: 4px; padding: 6px 8px; font-size: 10px;
+      color: #aaa; width: 100%; font-family: inherit;
+    }
+    .input-field.big { padding: 12px 14px; font-size: 13px; border-radius: 8px; }
+    .input-field.filled { color: var(--ink); border-style: solid; border-color: var(--ink); font-weight: 500; }
+
+    .btn {
+      background: var(--ink); color: white; padding: 6px 10px;
+      border-radius: 4px; font-size: 10px; display: inline-block;
+      text-align: center; font-weight: 600; font-family: inherit;
+    }
+    .btn.secondary { background: white; color: var(--ink); border: 1px dashed var(--line); }
+    .btn.green { background: var(--green); }
+    .btn.violet { background: var(--violet); }
+    .btn.tiny { padding: 3px 7px; font-size: 9px; }
+    .btn.big { padding: 9px 16px; font-size: 12px; }
+
+    .chip {
+      background: white; border: 1px dashed var(--line);
+      color: var(--ink); padding: 3px 8px; border-radius: 12px;
+      font-size: 9px; display: inline-block; margin: 2px 3px 2px 0; font-weight: 500;
+    }
+    .chip.green { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .chip.violet { background: var(--violet-soft); border-color: var(--violet); color: var(--violet); }
+    .chip.blue { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+    .chip.amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .chip.red { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .chips-row { display: flex; flex-wrap: wrap; gap: 3px; margin: 3px 0; }
+
+    .msg {
+      border: 1px dashed var(--line-soft); border-radius: 8px;
+      padding: 7px 9px; background: #fcfcf8;
+      font-size: 10px; max-width: 88%;
+    }
+    .msg.user { align-self: flex-end; background: var(--placeholder); }
+    .msg.ai { align-self: flex-start; max-width: 95%; }
+    .msg.ai-card { border-style: solid; border-color: var(--amber); background: var(--amber-soft); }
+    .msg.ai-mcq { border-style: solid; border-color: var(--blue); background: white; }
+    .msg.ai-violet { border-style: solid; border-color: var(--violet); background: var(--violet-soft); }
+    .msg.ai-green { border-style: solid; border-color: var(--green); background: var(--green-soft); }
+    .msg-label { font-size: 8px; color: #888; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+    .msg .citation {
+      display: inline-block; background: var(--blue-soft); color: var(--blue);
+      font-size: 8px; padding: 0 4px; border-radius: 3px; margin: 0 1px; font-weight: 700;
+    }
+
+    .artefact-inline {
+      border: 1px solid var(--blue);
+      background: white; border-radius: 6px; padding: 7px 9px;
+      margin-top: 5px; display: flex; gap: 8px; align-items: center;
+      font-size: 10px;
+    }
+    .artefact-inline .a-icon {
+      width: 28px; height: 28px;
+      background: var(--blue-soft); border: 1px dashed var(--blue);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      color: var(--blue); font-weight: 700; font-size: 11px; flex-shrink: 0;
+    }
+    .artefact-inline .a-body { flex: 1; }
+    .artefact-inline .a-title { font-weight: 700; font-size: 10px; }
+    .artefact-inline .a-meta { font-size: 8px; color: #888; }
+    .artefact-inline .a-actions { display: flex; gap: 4px; }
+
+    .composer {
+      border-top: 1px dashed var(--line-soft); padding: 6px 8px 7px;
+      background: #fbfbf7; display: flex; flex-direction: column; gap: 4px;
+    }
+    .composer .input-row { display: flex; gap: 4px; align-items: center; }
+    .composer .input-row input { flex: 1; }
+    .composer .ctrl-row { display: flex; gap: 3px; align-items: center; font-size: 9px; }
+    .mode-pill {
+      padding: 2px 7px; border: 1px dashed var(--line-soft);
+      border-radius: 10px; font-size: 9px; color: #666; background: white; font-weight: 500;
+    }
+    .mode-pill.active { background: var(--green); color: white; border-color: var(--green); }
+    .mode-pill.violet-active { background: var(--violet); color: white; border-color: var(--violet); }
+    .icon-mini {
+      width: 16px; height: 16px; border: 1px dashed var(--line-soft);
+      border-radius: 3px; font-size: 8px; display: inline-flex;
+      align-items: center; justify-content: center; color: #888; background: white;
+    }
+    .send-btn {
+      width: 22px; height: 22px; background: var(--green);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 11px; font-weight: 700;
+    }
+    .toggle-mini {
+      width: 18px; height: 10px; border-radius: 5px;
+      background: var(--placeholder-dark); position: relative;
+    }
+    .toggle-mini::after {
+      content: ''; position: absolute; top: 1px; left: 1px;
+      width: 8px; height: 8px; background: white; border-radius: 50%;
+    }
+
+    .wf-canvas {
+      background: #fbfaf3; padding: 12px;
+      min-height: 260px; display: flex; flex-direction: column;
+      gap: 10px; align-items: center; justify-content: center;
+    }
+    .wf-node {
+      border: 1px dashed var(--line); background: white;
+      padding: 6px 10px; border-radius: 5px; font-size: 9px;
+      text-align: center; min-width: 130px; font-weight: 500;
+    }
+    .wf-node.error { border-color: var(--red); border-style: solid; background: var(--red-soft); }
+    .wf-node.done { border-color: var(--green); border-style: solid; background: var(--green-soft); }
+    .wf-node.cur { border-color: var(--blue); border-style: solid; background: var(--blue-soft); }
+    .wf-node.proposed { border-color: var(--violet); border-style: solid; background: var(--violet-soft); }
+    .wf-node.skipped { opacity: 0.45; }
+    .wf-arrow-v { height: 12px; width: 1px; background: var(--line); position: relative; }
+    .wf-arrow-v::after { content: '↓'; position: absolute; bottom: -5px; left: -3px; color: var(--line); font-size: 9px; }
+    .wf-toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 10px; border-bottom: 1px dashed var(--line-soft);
+      background: var(--placeholder); font-size: 10px;
+    }
+
+    .modal-overlay {
+      position: relative; min-height: 320px;
+      background: rgba(0,0,0,0.04);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-overlay.test-modal { background: rgba(0,0,0,0.08); }
+    .modal {
+      background: white; border: 2px dashed var(--ink);
+      border-radius: 8px; padding: 16px; width: 280px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.06);
+    }
+    .modal.small { width: 220px; }
+    .modal h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+    .modal h4 { margin: 0 0 6px; font-size: 12px; font-weight: 700; }
+
+    .table { width: 100%; border-collapse: collapse; font-size: 9px; }
+    .table th, .table td {
+      border-bottom: 1px dashed var(--line-soft);
+      padding: 5px 6px; text-align: left; font-weight: 500;
+    }
+    .table th { background: var(--placeholder); font-weight: 700; font-size: 8px; letter-spacing: 0.5px; }
+    .status-pill { display: inline-block; padding: 1px 5px; border-radius: 6px; font-size: 8px; font-weight: 700; letter-spacing: 0.3px; }
+    .status-pill.live { background: var(--green-soft); color: var(--green); }
+    .status-pill.draft { background: var(--placeholder); color: #555; }
+    .status-pill.paused { background: var(--amber-soft); color: var(--amber); }
+    .status-pill.errored { background: var(--red-soft); color: var(--red); }
+
+    .row { display: flex; gap: 6px; align-items: center; }
+    .col { display: flex; flex-direction: column; gap: 5px; }
+    .pre-filled-card {
+      background: var(--placeholder); border: 1px dashed var(--line);
+      border-radius: 4px; padding: 6px 8px;
+      font-size: 10px; font-style: italic; color: #555;
+    }
+    .meta { font-size: 8px; color: #999; font-weight: 500; }
+    .divider-or {
+      text-align: center; font-size: 9px; color: #888;
+      margin: 4px 0; position: relative; font-weight: 600;
+    }
+    .divider-or::before, .divider-or::after {
+      content: ''; position: absolute; top: 50%;
+      width: 30%; height: 1px; background: var(--line-soft);
+    }
+    .divider-or::before { left: 0; }
+    .divider-or::after { right: 0; }
+
+    .tbd-card {
+      border: 2px dashed var(--violet);
+      background: var(--violet-soft);
+      border-radius: 8px;
+      padding: 24px 16px;
+      text-align: center;
+      min-height: 280px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px;
+    }
+    .tbd-card h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--violet); }
+    .tbd-card p { margin: 0; font-size: 11px; color: #555; }
+
+    /* popup-over-chat pattern (in-product onboarding) */
+    .chat-backdrop {
+      position: absolute; inset: 0;
+      padding: 12px; opacity: 0.35;
+      display: flex; flex-direction: column; gap: 6px;
+      pointer-events: none;
+    }
+    .popup-overlay-chat {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.12);
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; z-index: 5;
+    }
+    .popup-card {
+      background: white;
+      border: 2px dashed var(--ink);
+      border-radius: 8px;
+      padding: 14px;
+      width: 100%;
+      max-width: 300px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.06);
+    }
+    .popup-card h4 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+    .popup-card .sub { font-size: 10px; color: #777; margin-bottom: 10px; }
+    .bg-process-banner {
+      background: var(--green-soft);
+      border: 1px dashed var(--green);
+      border-radius: 4px;
+      padding: 4px 7px;
+      font-size: 9px; color: var(--green); font-weight: 600;
+      margin-bottom: 8px;
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    /* mode pill disabled state (workflow mode locks other modes) */
+    .mode-pill.disabled {
+      background: var(--placeholder);
+      color: #aaa;
+      border-color: var(--placeholder-dark);
+      border-style: solid;
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+    .modes-locked-note {
+      font-size: 9px; color: #888; font-style: italic;
+    }
+
+    /* expanded sidebar with chat history */
+    .app-shell.expanded { grid-template-columns: 200px 1fr; }
+    .app-shell.expanded.with-right { grid-template-columns: 200px 1fr 140px; }
+    .sidebar.expanded {
+      padding: 10px 8px;
+      gap: 4px;
+    }
+    .sidebar.expanded .sb-item {
+      text-align: left;
+      padding: 5px 8px;
+      font-size: 10px;
+      justify-content: flex-start;
+      gap: 6px;
+      min-height: 22px;
+    }
+    .sb-section {
+      display: flex; flex-direction: column; gap: 2px;
+      margin-top: 6px; padding-top: 6px;
+      border-top: 1px dashed var(--line-soft);
+    }
+    .sb-section-title {
+      font-size: 8px; font-weight: 700; color: #888;
+      text-transform: uppercase; letter-spacing: 0.6px;
+      padding: 0 6px; margin-bottom: 2px;
+    }
+    .sb-group-title {
+      font-size: 8px; color: #999; font-weight: 600;
+      padding: 4px 6px 2px; margin-top: 2px;
+    }
+    .sb-chat-item {
+      display: flex; gap: 6px; align-items: center;
+      padding: 4px 6px; border-radius: 3px;
+      font-size: 9px; color: #444;
+    }
+    .sb-chat-item:hover { background: white; }
+    .sb-chat-item.active { background: var(--green-soft); color: var(--green); font-weight: 600; }
+    .mode-icon {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; font-weight: 700;
+    }
+    .mode-icon.chat { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); }
+    .mode-icon.workflow { background: var(--violet-soft); color: var(--violet); border: 1px solid var(--violet); }
+    .mode-icon.knowledge { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue); }
+    .mode-icon.web { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+    .mode-icon.image { background: var(--placeholder); color: #666; border: 1px solid var(--line-soft); }
+    .sb-chat-title {
+      flex: 1; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* scope chip for Flow F (connector/collection-scoped chat) */
+    .scope-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 12px;
+      background: var(--blue-soft); border: 1px solid var(--blue);
+      font-size: 9px; color: var(--blue); font-weight: 600;
+    }
+    .scope-chip .x { color: var(--blue); font-weight: 700; cursor: pointer; }
+
+    /* app drawer popup (Connectors + Collections tabs) */
+    .app-drawer {
+      position: absolute;
+      bottom: 60px; left: 16px;
+      width: 280px;
+      background: white;
+      border: 1px dashed var(--ink);
+      border-radius: 6px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.06);
+      padding: 8px;
+      z-index: 10;
+    }
+    .app-drawer-tabs {
+      display: flex; gap: 4px; border-bottom: 1px dashed var(--line-soft);
+      margin-bottom: 6px;
+    }
+    .app-drawer-tab {
+      padding: 4px 8px; font-size: 10px; font-weight: 600;
+      color: #888; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    }
+    .app-drawer-tab.active { color: var(--ink); border-color: var(--ink); }
+    .app-drawer-list { display: flex; flex-direction: column; gap: 2px; }
+    .app-drawer-item {
+      display: flex; gap: 6px; align-items: center;
+      padding: 4px 6px; border-radius: 3px;
+      font-size: 10px;
+    }
+    .app-drawer-item:hover { background: var(--placeholder); }
+    .app-drawer-item .icon-box {
+      width: 16px; height: 16px;
+      border: 1px dashed var(--line-soft); border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; font-weight: 700; color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="toc">
+  <a href="#flow-0">0 · Acquisition</a>
+  <a href="#flow-a">A · Chat + Integration</a>
+  <a href="#flow-b">B · Workflow Creation</a>
+  <a href="#flow-c">C · Workflow Test</a>
+  <a href="#flow-d">D · Workflow Debug</a>
+  <a href="#flow-e">E · Workflows List</a>
+  <a href="#flow-f">F · Scoped Chat</a>
+</nav>
+
+<!-- ============================================================ FLOW 0 -->
+<section class="flow" id="flow-0">
+  <h2>Flow 0 · Acquisition + Activation</h2>
+  <p class="flow-intro">Landing chat captures intent → user is dropped into the main product with their query pre-filled in the input → on Enter, signup popups appear over the dimmed chat. <strong>While the user does signup + workspace + JTBD, the AI is processing the query in the background.</strong> When the popups close, the answer is already ready in the chat — that's the activation moment. Time-to-value = first chat triggered with an answer in hand.</p>
+  <p class="scroll-hint">↔ Scroll horizontally to walk through the flow</p>
+
+  <div class="flow-strip">
+
+    <!-- 0.1 Landing -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">0.1</span><span class="screen-title">Landing · chat is the hero</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.com</span></div>
+        <div class="canvas centered" style="min-height: 320px;">
+          <div style="position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <div style="width: 16px; height: 16px; background: var(--green-soft); border: 1px dashed var(--green); border-radius: 3px;"></div>
+              <strong style="font-size: 11px;">Pipeshub</strong>
+            </div>
+            <div class="btn secondary tiny">Sign in</div>
+          </div>
+          <div style="margin-top: 30px; max-width: 380px; width: 100%;">
+            <div style="font-size: 18px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em;">Ask anything about your company's work.</div>
+            <div style="font-size: 11px; color: #777; margin-bottom: 16px;">Pipeshub answers across your Slack, Jira, Drive, Notion — and turns recurring questions into workflows.</div>
+            <input class="input-field big" placeholder="Summarize my team's open PRs this week..." disabled>
+            <div class="chips-row" style="justify-content: center; margin-top: 10px;">
+              <span class="chip">Try: Track P1 bugs in Jira</span>
+              <span class="chip">Try: Weekly standup digest</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> chat-as-hero captures intent BEFORE any signup friction. The query is the single most valuable activation signal — carry it into the product, never lose it.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">User submits</div></div>
+
+    <!-- 0.2 Main chat (logged out) with query pre-filled -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">0.2</span><span class="screen-title">Main chat (logged out) · query pre-filled</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">app.pipeshub.com/chat/new</span></div>
+        <div class="app-shell">
+          <div class="sidebar">
+            <div class="sb-logo">P</div>
+            <div class="sb-item active">+ New</div>
+            <div class="sb-item">Search</div>
+            <div class="sb-item">All<br>Recs</div>
+            <div class="sb-item">Work-<br>flows</div>
+            <div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div>
+            <div class="sb-org">Sign in</div>
+          </div>
+          <div class="canvas centered">
+            <div style="max-width: 360px; width: 100%;">
+              <div style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">Hey 👋 What do you want to explore?</div>
+              <div style="font-size: 11px; color: #555; margin-bottom: 18px;">Your question's loaded — press Enter to begin.</div>
+              <input class="input-field big filled" value="Summarize my team's open PRs this week" disabled>
+              <div class="composer" style="border: 1px dashed var(--line-soft); margin-top: 4px; border-radius: 4px;">
+                <div class="ctrl-row">
+                  <span class="mode-pill active">Chat ▾</span>
+                  <span class="meta">/ KS / Web / Image / Workflow</span>
+                  <span style="flex:1"></span>
+                  <span class="icon-mini">G</span>
+                  <span class="icon-mini">W</span>
+                  <span class="icon-mini">@</span>
+                  <span class="icon-mini">M</span>
+                  <span class="send-btn">↑</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> user lands inside the actual product with their query intact — no signup wall yet. They see the real chat surface. The "Sign in" pill in the sidebar is the only hint they're unauthenticated.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">User presses<br>Enter</div></div>
+
+    <!-- 0.3 Signup popup over dimmed chat -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">0.3</span><span class="screen-title">Signup popup · over dimmed chat</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">app.pipeshub.com/chat/new</span></div>
+        <div class="app-shell">
+          <div class="sidebar">
+            <div class="sb-logo">P</div>
+            <div class="sb-item active">+ New</div>
+            <div class="sb-item">Search</div>
+            <div class="sb-item">All<br>Recs</div>
+            <div class="sb-item">Work-<br>flows</div>
+            <div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div>
+            <div class="sb-org">Sign in</div>
+          </div>
+          <div class="canvas" style="position: relative; min-height: 320px;">
+            <div class="chat-backdrop">
+              <div class="msg user">Summarize my team's open PRs this week</div>
+              <div class="msg ai">
+                <div class="msg-label">Pipeshub</div>
+                <div style="font-size: 10px;">⏳ Processing…</div>
+              </div>
+            </div>
+            <div class="popup-overlay-chat">
+              <div class="popup-card">
+                <div class="bg-process-banner">✨ Working on your answer in the background…</div>
+                <h4>Sign up to continue</h4>
+                <div class="sub">Quick — your answer's almost ready.</div>
+                <div class="col">
+                  <div class="btn secondary" style="text-align: center;">Continue with Google</div>
+                  <div class="btn secondary" style="text-align: center;">Continue with Microsoft</div>
+                  <div class="divider-or">or</div>
+                  <input class="input-field" placeholder="Work email" disabled>
+                  <input class="input-field" placeholder="Password" disabled>
+                  <div class="btn green" style="text-align: center;">Sign up</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> signup popup appears INSIDE the product after the user has invested attention in their query. The green banner ("working on your answer…") is the carrot — finish signup fast, get your answer.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">Signed up</div></div>
+
+    <!-- 0.4 Workspace creation popup (1/3) -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">0.4</span><span class="screen-title">Create workspace · 1/3 · no invite field</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">app.pipeshub.com/chat/new</span></div>
+        <div class="app-shell">
+          <div class="sidebar">
+            <div class="sb-logo">P</div>
+            <div class="sb-item active">+ New</div>
+            <div class="sb-item">Search</div>
+            <div class="sb-item">All<br>Recs</div>
+            <div class="sb-item">Work-<br>flows</div>
+            <div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div>
+            <div class="sb-org">AG</div>
+          </div>
+          <div class="canvas" style="position: relative; min-height: 320px;">
+            <div class="chat-backdrop">
+              <div class="msg user">Summarize my team's open PRs this week</div>
+              <div class="msg ai">
+                <div class="msg-label">Pipeshub</div>
+                <div style="font-size: 10px;">⏳ Processing…</div>
+              </div>
+            </div>
+            <div class="popup-overlay-chat">
+              <div class="popup-card">
+                <div class="bg-process-banner">✨ Working on your answer in the background…</div>
+                <div class="step-pill">STEP 1 OF 3</div>
+                <div class="progress"><div class="progress-fill" style="width: 33%;"></div></div>
+                <h4>Create your workspace</h4>
+                <div class="sub">Workspaces let you and your team work together.</div>
+                <div class="col">
+                  <div>
+                    <div class="ps-q-label">Workspace name</div>
+                    <input class="input-field filled" value="Acme Inc" disabled>
+                  </div>
+                  <div>
+                    <div class="ps-q-label">Workspace URL</div>
+                    <div class="ps-url-preview">acme.pipeshub.app</div>
+                  </div>
+                  <div class="btn green" style="text-align: center; margin-top: 6px;">Continue</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> workspace creation kept to one field (name + auto URL). Invite teammates field REMOVED — that belongs in Settings later. Less friction = faster to the answer.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">Workspace<br>created</div></div>
+
+    <!-- 0.5 Tell us about yourself (2/3) -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">0.5</span><span class="screen-title">Tell us about yourself · 2/3</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">app.pipeshub.com/chat/new</span></div>
+        <div class="app-shell">
+          <div class="sidebar">
+            <div class="sb-logo">P</div>
+            <div class="sb-item active">+ New</div>
+            <div class="sb-item">Search</div>
+            <div class="sb-item">All<br>Recs</div>
+            <div class="sb-item">Work-<br>flows</div>
+            <div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div>
+            <div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas" style="position: relative; min-height: 320px;">
+            <div class="chat-backdrop">
+              <div class="msg user">Summarize my team's open PRs this week</div>
+              <div class="msg ai">
+                <div class="msg-label">Pipeshub</div>
+                <div style="font-size: 10px;">⏳ Reading PRs…</div>
+              </div>
+            </div>
+            <div class="popup-overlay-chat">
+              <div class="popup-card">
+                <div class="bg-process-banner">✨ Reading PRs · almost ready…</div>
+                <div class="step-pill">STEP 2 OF 3</div>
+                <div class="progress"><div class="progress-fill" style="width: 66%;"></div></div>
+                <h4>Tell us about yourself</h4>
+                <div class="sub">Helps us tailor what shows up first.</div>
+                <div class="col">
+                  <div>
+                    <div class="ps-q-label">How big is your company?</div>
+                    <div class="ps-select"><span>Select size</span><span>▾</span></div>
+                  </div>
+                  <div>
+                    <div class="ps-q-label">Which team are you on?</div>
+                    <div class="ps-select"><span>Select department</span><span>▾</span></div>
+                  </div>
+                  <div>
+                    <div class="ps-q-label">What is your role?</div>
+                    <div class="ps-select"><span>Select role</span><span>▾</span></div>
+                  </div>
+                  <div class="btn green" style="text-align: center; margin-top: 6px;">Continue</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> three dropdowns — lightest-weight personalization signals (size + team + role). Background banner now shows real progress ("Reading PRs…") — building anticipation.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">Next</div></div>
+
+    <!-- 0.6 How do you plan to use Pipeshub (3/3) -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">0.6</span><span class="screen-title">How do you plan to use Pipeshub · 3/3</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">app.pipeshub.com/chat/new</span></div>
+        <div class="app-shell">
+          <div class="sidebar">
+            <div class="sb-logo">P</div>
+            <div class="sb-item active">+ New</div>
+            <div class="sb-item">Search</div>
+            <div class="sb-item">All<br>Recs</div>
+            <div class="sb-item">Work-<br>flows</div>
+            <div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div>
+            <div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas" style="position: relative; min-height: 320px;">
+            <div class="chat-backdrop">
+              <div class="msg user">Summarize my team's open PRs this week</div>
+              <div class="msg ai">
+                <div class="msg-label">Pipeshub</div>
+                <div style="font-size: 10px;">✓ 14 PRs · summary ready</div>
+              </div>
+            </div>
+            <div class="popup-overlay-chat">
+              <div class="popup-card">
+                <div class="bg-process-banner">✓ Answer ready · finish to see it</div>
+                <div class="step-pill">STEP 3 OF 3</div>
+                <div class="progress"><div class="progress-fill" style="width: 100%;"></div></div>
+                <h4>How do you plan to use Pipeshub?</h4>
+                <div class="sub">Pick one — we'll prioritize that experience.</div>
+                <div style="margin-top: 8px;">
+                  <div class="ps-radio-option" style="font-size: 9px; padding: 6px 8px;">Search across our apps and get cited answers<div class="ps-radio-circle"></div></div>
+                  <div class="ps-radio-option selected" style="font-size: 9px; padding: 6px 8px;">Automate workflows across our tools<div class="ps-radio-circle"></div></div>
+                  <div class="ps-radio-option" style="font-size: 9px; padding: 6px 8px;">Set up recurring reports &amp; digests<div class="ps-radio-circle"></div></div>
+                  <div class="ps-radio-option" style="font-size: 9px; padding: 6px 8px;">Triage inbound bugs / tickets / mentions<div class="ps-radio-circle"></div></div>
+                  <div class="ps-radio-option" style="font-size: 9px; padding: 6px 8px;">Centralise knowledge &amp; onboard teammates<div class="ps-radio-circle"></div></div>
+                  <div class="ps-radio-option" style="font-size: 9px; padding: 6px 8px;">Find compliance / legal / policy answers<div class="ps-radio-circle"></div></div>
+                </div>
+                <div class="btn green" style="text-align: center; margin-top: 8px;">Continue · See my answer →</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> intent-capture maps directly to the workflow pills + connector ordering on the first-run chat. By now the AI's answer is ready, so the CTA explicitly promises payoff: "See my answer →".</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">Popups close<br>answer revealed</div></div>
+
+    <!-- 0.7 Main chat with response ready -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">0.7</span><span class="screen-title">Main chat · answer already there 🎉</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">acme.pipeshub.app/chat/new</span></div>
+        <div class="app-shell with-right">
+          <div class="sidebar">
+            <div class="sb-logo">P</div>
+            <div class="sb-item">+ New</div>
+            <div class="sb-item active">Chat</div>
+            <div class="sb-item">All<br>Recs</div>
+            <div class="sb-item">Work-<br>flows</div>
+            <div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div>
+            <div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas">
+            <div class="msg user">Summarize my team's open PRs this week</div>
+            <div class="msg ai" style="max-width: 95%;">
+              <div class="msg-label">Pipeshub · ready while you signed up</div>
+              <div style="font-size: 10px;">Found <strong>14 open PRs</strong> across your repos. 9 awaiting review<span class="citation">1</span><span class="citation">2</span>, 5 blocked on tests<span class="citation">3</span>. Full breakdown below ↓</div>
+              <div class="artefact-inline">
+                <div class="a-icon">📄</div>
+                <div class="a-body">
+                  <div class="a-title">Open PRs · This Week</div>
+                  <div class="a-meta">14 PRs · grouped by status</div>
+                </div>
+                <div class="a-actions">
+                  <div class="btn secondary tiny">Open</div>
+                </div>
+              </div>
+            </div>
+            <div class="chips-row">
+              <span class="chip violet">Make this a weekly workflow</span>
+              <span class="chip">Show me the blockers only</span>
+              <span class="chip">Share with team</span>
+            </div>
+            <div style="flex: 1"></div>
+            <div class="composer">
+              <div class="input-row">
+                <span class="mode-pill active">Chat ▾</span>
+                <input class="input-field" placeholder="Ask anything..." disabled>
+                <span class="send-btn">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section">
+              <div class="rp-line done">Parse intent</div>
+              <div class="rp-line done">Fetch PRs (GitHub)</div>
+              <div class="rp-line done">Group + summarize</div>
+              <div class="rp-line done">Generate report</div>
+            </div>
+            <h4>Connectors</h4>
+            <span class="rp-chip live">GitHub</span>
+            <h4>Actions</h4>
+            <div class="rp-mono">github.list_prs<br>summarize.md</div>
+            <h4>Files</h4>
+            <div class="meta">Open PRs · This Week</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> THIS is activation. Answer ready while user signed up = first chat triggered with answer in hand. Activation = first chat triggered. The "Make this a weekly workflow" chip is the natural bridge to Flow B.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ FLOW A -->
+<section class="flow" id="flow-a">
+  <h2>Flow A · Chat + Integration Auth</h2>
+  <p class="flow-intro">One-shot question that needs a connector. AI detects → inline auth card → OAuth screen → connection complete → auto-rerun → answer streams with an <strong>inline Document Artefact</strong> in the chat (clickable to open/download). Right panel uses the consistent Claude-style layout (<strong>Progress · Connectors · Actions · Files</strong>) on every screen.</p>
+
+  <div class="flow-strip">
+
+    <!-- A.1 Query (with expanded sidebar showing chat history + mode icons) -->
+    <div class="flow-screen xwide">
+      <div class="screen-meta"><span class="screen-num">A.1</span><span class="screen-title">PM asks a Jira question · sidebar shows chat history with mode icons</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">acme.pipeshub.app/chat/c-91a3</span></div>
+        <div class="app-shell expanded with-right">
+          <div class="sidebar expanded">
+            <div class="sb-logo">Pipeshub</div>
+            <div class="sb-item active">+ New Chat</div>
+            <div class="sb-item">Search</div>
+            <div class="sb-item">All Records</div>
+            <div class="sb-item">Workflows</div>
+            <div class="sb-item">Notifications</div>
+            <div class="sb-section">
+              <div class="sb-section-title">Your Chats</div>
+              <div class="sb-group-title">Today</div>
+              <div class="sb-chat-item active"><span class="mode-icon chat">C</span><span class="sb-chat-title">P1 bugs in Jira</span></div>
+              <div class="sb-chat-item"><span class="mode-icon workflow">W</span><span class="sb-chat-title">Weekly PM Digest</span></div>
+              <div class="sb-chat-item"><span class="mode-icon knowledge">K</span><span class="sb-chat-title">Find SOC2 docs</span></div>
+              <div class="sb-group-title">Past 7 days</div>
+              <div class="sb-chat-item"><span class="mode-icon chat">C</span><span class="sb-chat-title">Q3 OKR draft</span></div>
+              <div class="sb-chat-item"><span class="mode-icon workflow">W</span><span class="sb-chat-title">Daily standup sync</span></div>
+              <div class="sb-chat-item"><span class="mode-icon web">N</span><span class="sb-chat-title">AI coding tools survey</span></div>
+              <div class="sb-chat-item"><span class="mode-icon image">I</span><span class="sb-chat-title">Hero illustration draft</span></div>
+              <div class="sb-chat-item"><span class="mode-icon knowledge">K</span><span class="sb-chat-title">PCI-DSS audit findings</span></div>
+            </div>
+            <div class="sb-spacer"></div>
+            <div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas">
+            <div class="msg user">Summarize all P1 bugs filed in Jira this week</div>
+            <div class="msg ai">
+              <div class="msg-label">Pipeshub</div>
+              <div class="rp-line cur" style="font-size: 10px;">Checking access…</div>
+            </div>
+            <div style="flex: 1"></div>
+            <div class="composer">
+              <div class="input-row">
+                <span class="mode-pill active">Chat ▾</span>
+                <input class="input-field" placeholder="Ask anything..." disabled>
+                <span class="send-btn">↑</span>
+              </div>
+              <div class="ctrl-row">
+                <span class="toggle-mini"></span><span class="meta">Quick</span>
+                <span style="flex:1"></span>
+                <span class="icon-mini">G</span><span class="icon-mini">W</span><span class="icon-mini">@</span><span class="icon-mini">M</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section"><div class="rp-line cur">Parse intent</div></div>
+            <h4>Connectors</h4>
+            <div class="meta">None active</div>
+            <h4>Actions</h4>
+            <div class="meta">—</div>
+            <h4>Files</h4>
+            <div class="meta">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> chat is the primary surface. The sidebar's <strong>Your Chats</strong> section now shows mode icons next to each chat — <span class="mode-icon chat" style="display:inline-flex;width:11px;height:11px;font-size:7px;vertical-align:-2px;">C</span> Chat · <span class="mode-icon workflow" style="display:inline-flex;width:11px;height:11px;font-size:7px;vertical-align:-2px;">W</span> Workflow · <span class="mode-icon knowledge" style="display:inline-flex;width:11px;height:11px;font-size:7px;vertical-align:-2px;">K</span> Knowledge Search · <span class="mode-icon web" style="display:inline-flex;width:11px;height:11px;font-size:7px;vertical-align:-2px;">N</span> Web · <span class="mode-icon image" style="display:inline-flex;width:11px;height:11px;font-size:7px;vertical-align:-2px;">I</span> Image — so PM can tell at a glance what each past chat was about.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">AI detects<br>Jira not<br>connected</div></div>
+
+    <!-- A.2 Auth card -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">A.2</span><span class="screen-title">Inline auth card in chat</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/chat/c-91a3</span></div>
+        <div class="app-shell with-right">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas">
+            <div class="msg user">Summarize all P1 bugs filed in Jira this week</div>
+            <div class="msg ai-card" style="max-width: 95%;">
+              <div class="msg-label" style="color: var(--amber);">Pipeshub needs access</div>
+              <div style="font-size: 11px; font-weight: 600;">I need access to Jira to answer this.</div>
+              <div style="font-size: 10px; color: #555; margin: 4px 0 8px;">Read-only. Your Jira admin signs the OAuth. Takes ~30s.</div>
+              <div class="row"><div class="btn green tiny">Connect Jira</div><div class="btn secondary tiny">Skip</div></div>
+            </div>
+            <div style="flex: 1"></div>
+            <div class="composer">
+              <div class="input-row">
+                <span class="mode-pill active">Chat ▾</span>
+                <input class="input-field" placeholder="Ask anything..." disabled>
+                <span class="send-btn">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section">
+              <div class="rp-line done">Parse intent</div>
+              <div class="rp-line wait">Awaiting auth</div>
+            </div>
+            <h4>Connectors</h4>
+            <span class="rp-chip need">Jira · needed</span>
+            <h4>Actions</h4>
+            <div class="meta">—</div>
+            <h4>Files</h4>
+            <div class="meta">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> inline auth card (not a Settings detour) is the single biggest unlock for time-to-value. Amber = action required without alarming the user.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">PM clicks<br>Connect Jira</div></div>
+
+    <!-- A.2.5 OAuth in progress -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">A.2.5</span><span class="screen-title">OAuth popup · external</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/chat/c-91a3</span></div>
+        <div class="app-shell with-right">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="modal-overlay" style="min-height: 280px;">
+            <div class="modal small">
+              <h4>Atlassian · Authorize Pipeshub</h4>
+              <div class="meta" style="margin-bottom: 8px;">jira.com/oauth · external</div>
+              <div style="font-size: 10px; margin-bottom: 8px;">Pipeshub is requesting:</div>
+              <div style="font-size: 9px; padding: 4px; background: var(--placeholder); border-radius: 3px; margin-bottom: 8px;">
+                ✓ Read issues<br>
+                ✓ Read projects<br>
+                ✓ Read user profile
+              </div>
+              <div class="row" style="justify-content: flex-end;">
+                <div class="btn secondary tiny">Cancel</div>
+                <div class="btn green tiny">Accept</div>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section">
+              <div class="rp-line done">Parse intent</div>
+              <div class="rp-line cur">OAuth in progress…</div>
+            </div>
+            <h4>Connectors</h4>
+            <span class="rp-chip need">Jira · authing…</span>
+            <h4>Actions</h4>
+            <div class="meta">—</div>
+            <h4>Files</h4>
+            <div class="meta">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> auth happens on the external provider (Atlassian/Google) — that's where trust + admin policies live. Chat dims so the user knows where to focus.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">Auth done<br>auto-rerun</div></div>
+
+    <!-- A.3 Streaming -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">A.3</span><span class="screen-title">Connected · streaming task list</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/chat/c-91a3</span></div>
+        <div class="app-shell with-right">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas">
+            <div class="msg user">Summarize all P1 bugs filed in Jira this week</div>
+            <div class="msg ai-green">
+              <div class="msg-label" style="color: var(--green);">Connected · re-running</div>
+              <div style="font-size: 10px;">Jira workspace <strong>motion-hq</strong> connected.</div>
+            </div>
+            <div class="msg ai">
+              <div class="msg-label">Pipeshub · running</div>
+              <div style="font-size: 10px;">
+                ✓ Found 14 P1 bugs filed since Mon<br>
+                ⏳ Reading + grouping by component…
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div class="composer">
+              <div class="input-row">
+                <span class="mode-pill active">Chat ▾</span>
+                <input class="input-field" placeholder="Ask anything..." disabled>
+                <span class="send-btn">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section">
+              <div class="rp-line done">Connect Jira</div>
+              <div class="rp-line done">Search P1 issues</div>
+              <div class="rp-line cur">Summarize</div>
+            </div>
+            <h4>Connectors</h4>
+            <span class="rp-chip live">Jira · motion-hq</span>
+            <h4>Actions</h4>
+            <div class="rp-mono">jira.search<br>jira.read_issue<br>summarize.md</div>
+            <h4>Files</h4>
+            <div class="meta">Generating…</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> streaming task list = transparency. User trusts the system more when they see the work, not just the answer. Auto-rerun = no friction after auth.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">Stream<br>completes</div></div>
+
+    <!-- A.4 Answer with INLINE artefact -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">A.4</span><span class="screen-title">Answer + inline artefact + chips</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/chat/c-91a3</span></div>
+        <div class="app-shell with-right">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas">
+            <div class="msg user">Summarize all P1 bugs filed in Jira this week</div>
+            <div class="msg ai" style="max-width: 95%;">
+              <div class="msg-label">Pipeshub</div>
+              <div style="font-size: 10px;">Found <strong>14 P1 bugs</strong> filed since Mon. Cluster: <strong>checkout</strong> (5)<span class="citation">1</span><span class="citation">2</span>, <strong>identity</strong> (4)<span class="citation">3</span>, <strong>webhooks</strong> (3)<span class="citation">4</span>, misc (2).</div>
+              <div class="artefact-inline">
+                <div class="a-icon">📄</div>
+                <div class="a-body">
+                  <div class="a-title">P1 Bug Digest · Wk 21</div>
+                  <div class="a-meta">14 citations · 1.2 MB · markdown</div>
+                </div>
+                <div class="a-actions">
+                  <div class="btn secondary tiny">Open</div>
+                  <div class="btn secondary tiny">⬇</div>
+                </div>
+              </div>
+            </div>
+            <div class="chips-row">
+              <span class="chip">Group by assignee</span>
+              <span class="chip">Compare last week</span>
+              <span class="chip violet">Save as weekly workflow</span>
+              <span class="chip">Share</span>
+            </div>
+            <div style="flex: 1"></div>
+            <div class="composer">
+              <div class="input-row">
+                <span class="mode-pill active">Chat ▾</span>
+                <input class="input-field" placeholder="Ask anything..." disabled>
+                <span class="send-btn">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section">
+              <div class="rp-line done">Connect Jira</div>
+              <div class="rp-line done">Search P1 issues</div>
+              <div class="rp-line done">Summarize</div>
+              <div class="rp-line done">Generate report</div>
+            </div>
+            <h4>Connectors</h4>
+            <span class="rp-chip live">Jira · motion-hq</span>
+            <h4>Actions</h4>
+            <div class="rp-mono">jira.search<br>jira.read_issue<br>summarize.md</div>
+            <h4>Files</h4>
+            <div class="meta">P1 Bug Digest.md · 1.2 MB</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> artefact lives inline in chat (clickable) — keeps chat as the home surface. "Save as workflow" chip is the bridge from one-shot Q&A to recurring automation (→ Flow B).</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ FLOW B -->
+<section class="flow" id="flow-b">
+  <h2>Flow B · Workflow Creation via Chat</h2>
+  <p class="flow-intro">Two entry points: (Way A) AI proactively offers, OR (Way B) PM picks Workflow Builder mode upfront. Both converge: AI plans aloud, asks MCQs, resolves missing auth inline. The workflow is saved invisibly to Drafts; PM can open it on the read-only canvas any time. Right panel keeps the same Claude-style composition as Flow A.</p>
+
+  <div class="flow-strip">
+
+    <div class="branch-stack wide">
+      <div class="flow-screen wide">
+        <div class="screen-meta"><span class="screen-num">B.0a · Way B</span><span class="screen-title">Workflow Builder mode (explicit)</span></div>
+        <div class="frame">
+          <div class="browser-bar"><span class="url">pipeshub.app/chat/new</span></div>
+          <div class="app-shell">
+            <div class="sidebar">
+              <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+              <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+            </div>
+            <div class="canvas">
+              <div class="meta" style="text-align: center; margin: 24px 0 6px;">Mode selected:</div>
+              <div style="text-align: center;"><span class="mode-pill violet-active" style="font-size: 11px; padding: 4px 10px;">Workflow Builder ▾</span></div>
+              <div class="meta" style="text-align: center; margin-top: 4px;">Other modes are locked while building:</div>
+              <div style="text-align: center; margin-top: 4px;">
+                <span class="mode-pill disabled">Chat</span>
+                <span class="mode-pill disabled">Knowledge Search</span>
+                <span class="mode-pill disabled">Web</span>
+                <span class="mode-pill disabled">Image</span>
+              </div>
+              <div class="meta" style="text-align: center; margin-top: 6px;">AI skips "want me to make this a workflow?"</div>
+              <div style="flex: 1"></div>
+              <div class="composer">
+                <div class="input-row">
+                  <span class="mode-pill violet-active">Workflow ▾</span><span class="modes-locked-note" style="margin-left: 4px;">🔒 mode locked</span>
+                  <input class="input-field filled" value="Every Monday 9 AM, digest of open PRs..." disabled>
+                  <span class="send-btn" style="background: var(--violet);">↑</span>
+                </div>
+                <div class="ctrl-row">
+                  <span class="modes-locked-note">🔒 Mode locked while building this workflow</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="evidence"><strong>Why:</strong> for power users who already know they're automating. Skipping the confirmation saves a step.</div>
+      </div>
+
+      <div class="flow-screen wide">
+        <div class="screen-meta"><span class="screen-num">B.0b · Way A</span><span class="screen-title">Default Chat · AI proactively offers</span></div>
+        <div class="frame">
+          <div class="browser-bar"><span class="url">pipeshub.app/chat/c-aa12</span></div>
+          <div class="app-shell">
+            <div class="sidebar">
+              <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+              <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+            </div>
+            <div class="canvas">
+              <div class="msg user">Every Monday 9 AM, digest of open PRs + P1 Jira → Slack #pm-updates</div>
+              <div class="msg ai-violet" style="max-width: 92%;">
+                <div class="msg-label" style="color: var(--violet);">Looks like a workflow</div>
+                <div style="font-size: 11px; font-weight: 600;">This is scheduled + multi-step. Want me to set it up as a workflow?</div>
+                <div class="row" style="margin-top: 6px;">
+                  <div class="btn violet tiny">Yes, build it</div>
+                  <div class="btn secondary tiny">Just answer once</div>
+                </div>
+              </div>
+              <div style="flex: 1"></div>
+              <div class="composer">
+                <div class="input-row">
+                  <span class="mode-pill active">Chat ▾</span>
+                  <input class="input-field" placeholder="Ask anything..." disabled>
+                  <span class="send-btn">↑</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="evidence"><strong>Why:</strong> proactive offer catches users who don't know workflows exist. Lowers the discovery barrier — workflows become a natural extension of chat.</div>
+      </div>
+    </div>
+
+    <div class="flow-arrow merge">
+      <svg viewBox="0 0 80 100" fill="none">
+        <path d="M 0 20 Q 40 20 40 50 Q 40 80 0 80" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="40" y1="50" x2="68" y2="50" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/>
+        <polyline points="62,44 76,50 62,56" stroke="#8c8c8c" stroke-width="2" fill="none"/>
+      </svg>
+      <div class="arrow-label">AI starts<br>planning</div>
+    </div>
+
+    <!-- B.1 Planning trace -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">B.1</span><span class="screen-title">Planning trace in chat</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/chat/c-aa12</span></div>
+        <div class="app-shell with-right">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas">
+            <div class="msg user" style="font-size: 9px;">Every Monday 9 AM, digest…</div>
+            <div class="msg ai" style="max-width: 95%;">
+              <div class="msg-label">Pipeshub · planning a workflow</div>
+              <div style="font-size: 10px;">
+                ✓ Trigger: weekly · Mon 9:00<br>
+                ✓ Step 1 — GitHub: fetch open PRs<br>
+                ✓ Step 2 — Jira: fetch P1 tickets<br>
+                ✓ Step 3 — Compose markdown digest<br>
+                ⏳ Step 4 — Slack post (needs channel)<br>
+                <span style="color: var(--amber);">⚠ Needs: GitHub + Slack auth, channel pick</span>
+              </div>
+              <div class="meta" style="margin-top: 4px;">Saved to Drafts as <strong>Weekly PM Digest · v0.1</strong></div>
+            </div>
+            <div style="flex: 1"></div>
+            <div class="composer">
+              <div class="input-row">
+                <span class="mode-pill violet-active">Workflow ▾</span><span class="modes-locked-note" style="margin-left: 4px;">🔒 mode locked</span>
+                <input class="input-field" placeholder="Ask anything..." disabled>
+                <span class="send-btn">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section">
+              <div class="rp-line done">Detect intent</div>
+              <div class="rp-line done">Plan trigger</div>
+              <div class="rp-line done">Plan steps 1-3</div>
+              <div class="rp-line cur">Resolve step 4</div>
+            </div>
+            <h4>Connectors</h4>
+            <span class="rp-chip need">GitHub</span>
+            <span class="rp-chip need">Slack</span>
+            <span class="rp-chip live">Jira</span>
+            <h4>Actions</h4>
+            <div class="rp-mono">workflow.plan<br>github.list_prs<br>jira.search<br>slack.post</div>
+            <h4>Files</h4>
+            <div class="meta">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> planning trace = transparency about what's being built. Workflow saved invisibly to Drafts = no premature commitment, no canvas-management cognitive load.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">AI needs<br>input + auth</div></div>
+
+    <!-- B.2 MCQ + auth -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">B.2</span><span class="screen-title">Inline MCQ + auth cards interleaved</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/chat/c-aa12</span></div>
+        <div class="app-shell with-right">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas">
+            <div class="msg ai-mcq" style="max-width: 95%;">
+              <div class="msg-label" style="color: var(--blue);">Quick question</div>
+              <div style="font-size: 11px; font-weight: 600; margin-bottom: 6px;">Which GitHub repos for PRs?</div>
+              <div style="font-size: 10px;">
+                <label><input type="checkbox" checked disabled> pipeshub/web</label><br>
+                <label><input type="checkbox" checked disabled> pipeshub/api</label><br>
+                <label><input type="checkbox" disabled> pipeshub/docs</label><br>
+                <div class="meta">+ 8 more · search…</div>
+              </div>
+              <div class="row" style="margin-top: 6px;">
+                <div class="btn green tiny">Use these</div>
+                <div class="btn secondary tiny">Skip</div>
+              </div>
+            </div>
+            <div class="msg ai-card">
+              <div class="msg-label" style="color: var(--amber);">+ needs auth</div>
+              <div style="font-size: 10px;">Connect <strong>Slack</strong> for step 4</div>
+              <div class="btn green tiny" style="margin-top: 4px;">Connect Slack</div>
+            </div>
+            <div style="flex: 1"></div>
+            <div class="composer">
+              <div class="input-row">
+                <span class="mode-pill violet-active">Workflow ▾</span><span class="modes-locked-note" style="margin-left: 4px;">🔒 mode locked</span>
+                <input class="input-field" placeholder="Or free-text..." disabled>
+                <span class="send-btn">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section">
+              <div class="rp-line done">Plan steps</div>
+              <div class="rp-line wait">Repos · MCQ</div>
+              <div class="rp-line wait">Slack auth</div>
+            </div>
+            <h4>Connectors</h4>
+            <span class="rp-chip need">GitHub</span>
+            <span class="rp-chip need">Slack</span>
+            <span class="rp-chip live">Jira</span>
+            <h4>Actions</h4>
+            <div class="rp-mono">workflow.plan<br>github.list_prs<br>jira.search<br>slack.post</div>
+            <h4>Files</h4>
+            <div class="meta">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> MCQ + auth interleaved in chat = no context switching. Free-text always available as fallback for users who want to type instead of click.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">All info<br>gathered</div></div>
+
+    <!-- B.3 Built -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">B.3</span><span class="screen-title">Build complete · Test / Publish / Open canvas</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/chat/c-aa12</span></div>
+        <div class="app-shell with-right">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas">
+            <div class="msg ai-green">
+              <div class="msg-label" style="color: var(--green);">Built · v0.1 Draft</div>
+              <div style="font-size: 11px;"><strong>Weekly PM Digest</strong> · Mon 9:00 · 4 steps → #pm-updates</div>
+              <div style="font-size: 10px; color: #555; margin-top: 4px;">Test with last Monday, or publish straight away?</div>
+            </div>
+            <div class="chips-row">
+              <span class="chip blue">Test · last Mon</span>
+              <span class="chip blue">Test · sample input</span>
+              <span class="chip green">Publish to Live</span>
+              <span class="chip">Edit a step</span>
+              <span class="chip violet">Open canvas</span>
+            </div>
+            <div style="flex: 1"></div>
+            <div class="composer">
+              <div class="input-row">
+                <span class="mode-pill violet-active">Workflow ▾</span><span class="modes-locked-note" style="margin-left: 4px;">🔒 mode locked</span>
+                <input class="input-field" placeholder="Ask anything..." disabled>
+                <span class="send-btn">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section">
+              <div class="rp-line done">Plan</div>
+              <div class="rp-line done">Configure</div>
+              <div class="rp-line done">Auth all</div>
+              <div class="rp-line done">Save draft</div>
+            </div>
+            <h4>Connectors</h4>
+            <span class="rp-chip live">GitHub</span>
+            <span class="rp-chip live">Jira</span>
+            <span class="rp-chip live">Slack</span>
+            <h4>Actions</h4>
+            <div class="rp-mono">workflow.plan<br>github.list_prs<br>jira.search<br>slack.post</div>
+            <h4>Files</h4>
+            <div class="meta">Weekly PM Digest · v0.1</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> chips surface every reasonable next action without nesting menus. Test before Publish encouraged but not forced.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">PM clicks<br>Open canvas</div></div>
+
+    <!-- B.4 Open canvas -->
+    <div class="flow-screen xwide">
+      <div class="screen-meta"><span class="screen-num">B.4</span><span class="screen-title">Canvas opens · read-only view of the built workflow</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/workflows/wf-aa/canvas</span></div>
+        <div class="app-shell canvas-mode">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item active">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div style="background: #fbfaf3; border-right: 1px dashed var(--line-soft); padding: 8px; display: flex; flex-direction: column; gap: 6px;">
+            <div class="meta">CHAT · collapsed</div>
+            <div class="msg ai" style="font-size: 9px; max-width: 100%;">
+              <div class="msg-label">last</div>
+              <div>Built · v0.1 Draft</div>
+            </div>
+            <div class="meta" style="color: var(--violet); margin-top: 8px;">→ To edit, ask in chat. Canvas is read-only.</div>
+          </div>
+          <div class="wf-canvas" style="padding: 0;">
+            <div class="wf-toolbar">
+              <strong style="font-size: 11px;">Weekly PM Digest</strong>
+              <div class="row">
+                <span class="status-pill draft">DRAFT v0.1</span>
+                <div class="btn secondary tiny">Test</div>
+                <div class="btn green tiny">Publish</div>
+              </div>
+            </div>
+            <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px; align-items: center;">
+              <div class="wf-node done">Trigger · Mon 9:00</div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node done">GitHub: open PRs</div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node done">Jira: P1 tickets</div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node done">Compose digest</div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node done">Slack · #pm-updates</div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Workflow</h4>
+            <div class="meta">Weekly PM Digest<br>5 steps · weekly</div>
+            <h4>Versions</h4>
+            <div style="font-size: 9px;"><span class="status-pill draft">DRAFT</span> v0.1 · just now</div>
+            <h4>Actions</h4>
+            <div class="chips-row" style="flex-direction: column;">
+              <span class="chip blue">Run a test</span>
+              <span class="chip green">Publish</span>
+              <span class="chip violet">Ask AI to edit</span>
+            </div>
+            <h4>Last run</h4>
+            <div class="meta">Never · not published yet</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> read-only canvas = AI owns the editing. PM owns the intent. Removes 90% of node-graph cognitive load while keeping full transparency.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ FLOW C -->
+<section class="flow" id="flow-c">
+  <h2>Flow C · Workflow Test</h2>
+  <p class="flow-intro">Test before publishing. Two trigger points: (a) from chat — PM says "test it"; or (b) from canvas — PM clicks "Run a test", sample-input modal appears. Test runs as a <strong>dry run</strong> (no real external writes). Output renders as an inline artefact in chat. After each test, the AI asks: <em>"Make it live, or test again with different input?"</em> — keeps the loop tight until the PM is confident. Right panel keeps the consistent <strong>Progress / Connectors / Actions / Files</strong> layout throughout.</p>
+
+  <div class="flow-strip">
+
+    <div class="branch-stack wide">
+      <div class="flow-screen wide">
+        <div class="screen-meta"><span class="screen-num">C.0a · From chat</span><span class="screen-title">PM says "test it"</span></div>
+        <div class="frame">
+          <div class="browser-bar"><span class="url">pipeshub.app/chat/c-aa12</span></div>
+          <div class="app-shell">
+            <div class="sidebar">
+              <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+              <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+            </div>
+            <div class="canvas">
+              <div class="msg user">Test it with last Monday's data</div>
+              <div class="meta" style="text-align: center; margin: auto 0;">— or click <span class="chip blue" style="margin: 0;">Test · last Mon</span> from B.3 —</div>
+              <div style="flex: 1"></div>
+              <div class="composer">
+                <div class="input-row">
+                  <span class="mode-pill violet-active">Workflow ▾</span><span class="modes-locked-note" style="margin-left: 4px;">🔒 mode locked</span>
+                  <input class="input-field" placeholder="Ask anything..." disabled>
+                  <span class="send-btn">↑</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="evidence"><strong>Why:</strong> natural language trigger = users don't need to learn a new UI for testing.</div>
+      </div>
+
+      <div class="flow-screen wide">
+        <div class="screen-meta"><span class="screen-num">C.0b · From canvas</span><span class="screen-title">Canvas · sample-input modal</span></div>
+        <div class="frame">
+          <div class="browser-bar"><span class="url">pipeshub.app/workflows/wf-aa/canvas</span></div>
+          <div class="app-shell canvas-mode">
+            <div class="sidebar">
+              <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item active">Work-<br>flows</div><div class="sb-item">Notif</div>
+              <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+            </div>
+            <div style="background: #fbfaf3; border-right: 1px dashed var(--line-soft); padding: 8px;">
+              <div class="meta">CHAT</div>
+              <div class="msg ai" style="font-size: 9px; max-width: 100%;">
+                <div class="msg-label">last</div>
+                <div>Built · v0.1 Draft</div>
+              </div>
+            </div>
+            <div class="modal-overlay test-modal" style="min-height: auto; padding: 12px;">
+              <div class="modal" style="width: 100%;">
+                <h4>Run a test</h4>
+                <div class="meta" style="margin-bottom: 6px;">Pre-filled with last real trigger. Editable.</div>
+                <div class="col">
+                  <input class="input-field filled" value="trigger: 2026-05-19 09:00" disabled>
+                  <input class="input-field filled" value="jql: priority=P1 AND created>=-7d" disabled>
+                  <input class="input-field filled" value="repos: pipeshub/web, /api" disabled>
+                  <label style="font-size: 10px;"><input type="checkbox" checked disabled> Dry run (no external writes)</label>
+                </div>
+                <div class="row" style="justify-content: flex-end; margin-top: 8px;">
+                  <div class="btn secondary tiny">Cancel</div>
+                  <div class="btn green tiny">Run test →</div>
+                </div>
+              </div>
+            </div>
+            <div class="right-panel">
+              <h4>Workflow</h4>
+              <div class="meta">Weekly PM Digest<br>v0.1 Draft</div>
+              <h4>Versions</h4>
+              <div class="meta">DRAFT v0.1</div>
+              <h4>Actions</h4>
+              <div class="meta">Run · Publish · Edit</div>
+            </div>
+          </div>
+        </div>
+        <div class="evidence"><strong>Why:</strong> canvas users get a structured form for repeatable tests with same-ish inputs. Modal closes on submit; canvas nodes light up sequentially during run.</div>
+      </div>
+    </div>
+
+    <div class="flow-arrow merge">
+      <svg viewBox="0 0 80 100" fill="none">
+        <path d="M 0 20 Q 40 20 40 50 Q 40 80 0 80" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="40" y1="50" x2="68" y2="50" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/>
+        <polyline points="62,44 76,50 62,56" stroke="#8c8c8c" stroke-width="2" fill="none"/>
+      </svg>
+      <div class="arrow-label">Test runs<br>dry</div>
+    </div>
+
+    <!-- C.1 Test running -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">C.1</span><span class="screen-title">Test running · streaming task list</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/chat/c-aa12</span></div>
+        <div class="app-shell with-right">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas">
+            <div class="msg user">Test it with last Monday's data</div>
+            <div class="msg ai">
+              <div class="msg-label">Pipeshub · test run (dry)</div>
+              <div style="font-size: 10px;">
+                ✓ Trigger fired · 2026-05-19 09:00<br>
+                ✓ GitHub: 7 open PRs across 2 repos<br>
+                ✓ Jira: 3 P1 tickets<br>
+                ✓ Composed digest (1.2 KB)<br>
+                ⏳ Slack post (dry — preview only)
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div class="composer">
+              <div class="input-row">
+                <span class="mode-pill violet-active">Workflow ▾</span><span class="modes-locked-note" style="margin-left: 4px;">🔒 mode locked</span>
+                <input class="input-field" placeholder="Ask anything..." disabled>
+                <span class="send-btn">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section">
+              <div class="rp-line done">Trigger</div>
+              <div class="rp-line done">GitHub fetch</div>
+              <div class="rp-line done">Jira fetch</div>
+              <div class="rp-line done">Compose</div>
+              <div class="rp-line cur">Slack (dry)</div>
+            </div>
+            <h4>Connectors</h4>
+            <span class="rp-chip live">GitHub</span>
+            <span class="rp-chip live">Jira</span>
+            <span class="rp-chip live">Slack</span>
+            <h4>Actions</h4>
+            <div class="rp-mono">workflow.test<br>github.list_prs<br>jira.search<br>compose.md<br>slack.dry_post</div>
+            <h4>Files</h4>
+            <div class="meta">digest.md · 1.2 KB (preview)</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> dry run = safe to test repeatedly without spamming Slack or breaking systems. Same right-panel composition as a normal chat run — consistency reduces learning load.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">Done</div></div>
+
+    <!-- C.2 Output preview -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">C.2</span><span class="screen-title">Output preview inline · Publish chip</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/chat/c-aa12</span></div>
+        <div class="app-shell with-right">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas">
+            <div class="msg ai" style="max-width: 95%;">
+              <div class="msg-label">Pipeshub · test passed</div>
+              <div style="font-size: 10px; margin-bottom: 6px;">All 5 steps OK. Slack post was a <strong>dry run</strong> — nothing posted to #pm-updates.</div>
+              <div class="artefact-inline">
+                <div class="a-icon">📄</div>
+                <div class="a-body">
+                  <div class="a-title">Slack post preview</div>
+                  <div class="a-meta">Open PRs (7) · P1 Jira (3) · 1.2 KB</div>
+                </div>
+                <div class="a-actions">
+                  <div class="btn secondary tiny">Open</div>
+                </div>
+              </div>
+            </div>
+            <div class="chips-row">
+              <span class="chip green">Publish to Live</span>
+              <span class="chip">Test again · diff input</span>
+              <span class="chip violet">Open canvas</span>
+            </div>
+            <div style="flex: 1"></div>
+            <div class="composer">
+              <div class="input-row">
+                <span class="mode-pill violet-active">Workflow ▾</span><span class="modes-locked-note" style="margin-left: 4px;">🔒 mode locked</span>
+                <input class="input-field" placeholder="Ask anything..." disabled>
+                <span class="send-btn">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section">
+              <div class="rp-line done">Trigger</div>
+              <div class="rp-line done">GitHub fetch</div>
+              <div class="rp-line done">Jira fetch</div>
+              <div class="rp-line done">Compose</div>
+              <div class="rp-line done">Slack (dry)</div>
+            </div>
+            <h4>Connectors</h4>
+            <span class="rp-chip live">GitHub</span>
+            <span class="rp-chip live">Jira</span>
+            <span class="rp-chip live">Slack</span>
+            <h4>Actions</h4>
+            <div class="rp-mono">workflow.test<br>compose.md<br>slack.dry_post</div>
+            <h4>Files</h4>
+            <div class="meta">digest.md · 1.2 KB</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> output inline = same artefact pattern as Flow A. "Make it live, or test again?" — Replit-style — reduces commitment anxiety before publishing.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ FLOW D -->
+<section class="flow" id="flow-d">
+  <h2>Flow D · Workflow Debug</h2>
+  <p class="flow-intro">A scheduled run fails. <strong>Inbox panel slides out from the sidebar</strong>. Failed run at top. PM clicks → canvas opens read-only with failed node red. Picks "Ask AI to fix" → AI proposes a diff in chat → new draft v0.2. v0.1 keeps running on the schedule until v0.2 is published.</p>
+
+  <div class="flow-strip">
+
+    <!-- D.1 Inbox open -->
+    <div class="flow-screen xwide">
+      <div class="screen-meta"><span class="screen-num">D.1</span><span class="screen-title">Inbox panel slides out from sidebar</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/chat/c-91a3</span></div>
+        <div class="app-shell with-inbox">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item active badge">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="inbox-panel">
+            <h4>Inbox <span class="meta">3 unread</span></h4>
+            <div class="inbox-tabs">
+              <div class="inbox-tab active">All</div>
+              <div class="inbox-tab">Unread</div>
+              <div class="inbox-tab">Archived</div>
+            </div>
+            <div class="inbox-row unread">
+              <div class="icon"></div>
+              <div>
+                <strong>Weekly PM Digest failed</strong><br>
+                <span class="meta">step 3 · Jira 429 · 9:02 today</span>
+              </div>
+            </div>
+            <div class="inbox-row unread">
+              <div class="icon warn"></div>
+              <div>
+                <strong>GDrive sync delayed</strong><br>
+                <span class="meta">2h ago</span>
+              </div>
+            </div>
+            <div class="inbox-row unread">
+              <div class="icon info"></div>
+              <div>
+                <strong>Sarah shared a chat</strong><br>
+                <span class="meta">"PCI-DSS audit findings" · 4h ago</span>
+              </div>
+            </div>
+            <div class="inbox-row">
+              <div class="icon ok"></div>
+              <div>
+                Slack indexing complete<br>
+                <span class="meta">yesterday</span>
+              </div>
+            </div>
+            <div class="inbox-row">
+              <div class="icon info"></div>
+              <div>
+                Welcome to Pipeshub<br>
+                <span class="meta">3 days ago</span>
+              </div>
+            </div>
+          </div>
+          <div class="canvas">
+            <div class="ph-bar"></div>
+            <div class="ph-bar short"></div>
+            <div class="meta" style="margin-top: 16px;">(chat content dimmed in background)</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> inbox slides out from the sidebar (left-anchored) — always accessible without taking over the main canvas. Chat stays visible behind so context is preserved.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">PM clicks<br>failed run</div></div>
+
+    <!-- D.2 Canvas opens -->
+    <div class="flow-screen xwide">
+      <div class="screen-meta"><span class="screen-num">D.2</span><span class="screen-title">Canvas opens · failed node red · read-only</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/workflows/wf-12/debug</span></div>
+        <div class="app-shell canvas-mode">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item active">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div style="background: #fbfaf3; border-right: 1px dashed var(--line-soft); padding: 8px;">
+            <div class="meta">CHAT · collapsed</div>
+            <div class="msg ai" style="font-size: 9px; max-width: 100%;">
+              <div class="msg-label">last</div>
+              <div>Last run failed</div>
+            </div>
+            <div class="meta" style="color: var(--violet); margin-top: 12px;">→ Ask AI to fix</div>
+          </div>
+          <div class="wf-canvas" style="padding: 0;">
+            <div class="wf-toolbar">
+              <strong style="font-size: 11px;">Weekly PM Digest</strong>
+              <div class="row">
+                <span class="status-pill live">LIVE v0.1</span>
+                <span class="status-pill errored">last failed</span>
+              </div>
+            </div>
+            <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px; align-items: center;">
+              <div class="wf-node done">Trigger · Mon 9:00</div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node done">GitHub · PRs</div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node error">Jira · P1<br><span class="meta" style="color:var(--red);">429 Rate Limit</span></div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node skipped">Compose</div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node skipped">Slack</div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Workflow</h4>
+            <div class="meta">v0.1 LIVE · last failed</div>
+            <h4>Logs · failed step</h4>
+            <div class="rp-mono" style="background: white; border: 1px dashed var(--line-soft); padding: 4px; border-radius: 3px;">
+              [09:01:14]<br>GET /search<br>status: 429<br>"rate limit exceeded"
+            </div>
+            <h4>Actions</h4>
+            <div class="chips-row" style="flex-direction: column;">
+              <span class="chip">Retry node</span>
+              <span class="chip">Retry from step</span>
+              <span class="chip violet">Ask AI to fix</span>
+            </div>
+            <h4>Versions</h4>
+            <div class="meta">v0.1 LIVE</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> read-only canvas + AI as editor = users describe the problem in natural language instead of debugging a node graph. Right panel switches to workflow-mode (Workflow / Logs / Actions / Versions).</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">PM clicks<br>Ask AI</div></div>
+
+    <!-- D.3 AI fix -->
+    <div class="flow-screen xwide">
+      <div class="screen-meta"><span class="screen-num">D.3</span><span class="screen-title">AI proposes fix · new draft v0.2 · v0.1 stays Live</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/workflows/wf-12/debug</span></div>
+        <div class="app-shell canvas-mode">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item active">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div style="background: #fbfaf3; border-right: 1px dashed var(--line-soft); padding: 8px; display: flex; flex-direction: column; gap: 6px;">
+            <div class="meta">CHAT</div>
+            <div class="msg user" style="font-size: 9px; max-width: 100%;">Fix it</div>
+            <div class="msg ai" style="font-size: 9px; max-width: 100%;">
+              <div class="msg-label">Pipeshub · proposed fix</div>
+              <div style="font-size: 10px;">Jira hit rate limit. I'll batch in pages of 50 + 30s backoff.</div>
+              <div style="font-size: 8px; background: white; border: 1px dashed var(--line-soft); padding: 4px; margin-top: 4px; border-radius: 3px; font-family: monospace;">
+                - <span style="color: var(--red);">max=200</span><br>
+                + <span style="color: var(--green);">max=50</span><br>
+                + <span style="color: var(--green);">retry=3 backoff=30</span>
+              </div>
+              <div class="chips-row" style="margin-top: 6px;">
+                <span class="chip green">Apply as v0.2</span>
+                <span class="chip">Keep v0.1</span>
+              </div>
+            </div>
+          </div>
+          <div class="wf-canvas" style="padding: 0;">
+            <div class="wf-toolbar">
+              <strong style="font-size: 11px;">Weekly PM Digest</strong>
+              <div class="row">
+                <span class="status-pill live">LIVE v0.1</span>
+                <span class="status-pill draft">DRAFT v0.2 proposed</span>
+              </div>
+            </div>
+            <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px; align-items: center;">
+              <div class="wf-node done">Trigger · Mon 9:00</div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node done">GitHub · PRs</div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node proposed">Jira · P1<br><span class="meta" style="color: var(--violet);">v0.2 · paged + backoff</span></div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node">Compose</div>
+              <div class="wf-arrow-v"></div>
+              <div class="wf-node">Slack</div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Versions</h4>
+            <div style="font-size: 9px;">
+              <div><span class="status-pill live">LIVE</span> v0.1 · failed</div>
+              <div style="margin-top: 4px;"><span class="status-pill draft">DRAFT</span> v0.2 · proposed</div>
+            </div>
+            <h4>Actions</h4>
+            <div class="chips-row" style="flex-direction: column;">
+              <span class="chip blue">Test v0.2</span>
+              <span class="chip green">Publish v0.2</span>
+            </div>
+            <h4>Note</h4>
+            <div class="meta">v0.1 stays Live until v0.2 is published. Old runs continue on schedule.</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> draft preserves live = safe to experiment. Versioning is non-negotiable for production workflows — without it, every fix risks more breakage.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ FLOW E -->
+<section class="flow" id="flow-e">
+  <h2>Flow E · Workflows List View</h2>
+  <p class="flow-intro">Sidebar item · table of all workflows with status, trigger, last run, version. Filters, row actions ("Edit via chat" is the differentiator), bulk ops. Click a row → detail. First-time empty state nudges into Workflow Builder mode.</p>
+
+  <div class="flow-strip">
+
+    <div class="flow-screen xwide">
+      <div class="screen-meta"><span class="screen-num">E.1</span><span class="screen-title">Workflows list view</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/workflows</span></div>
+        <div class="app-shell">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item active">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div style="padding: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <div style="font-size: 18px; font-weight: 700;">Workflows</div>
+              <div class="row">
+                <input class="input-field" placeholder="Search…" style="width: 130px;" disabled>
+                <div class="btn secondary tiny">Status ▾</div>
+                <div class="btn secondary tiny">Trigger ▾</div>
+                <div class="btn secondary tiny">Creator ▾</div>
+                <div class="btn green tiny">+ New (via chat)</div>
+              </div>
+            </div>
+            <table class="table">
+              <thead>
+                <tr><th><input type="checkbox" disabled></th><th>Name</th><th>Status</th><th>Trigger</th><th>Last Run</th><th>Result</th><th>By</th><th>Ver.</th><th></th></tr>
+              </thead>
+              <tbody>
+                <tr><td><input type="checkbox" disabled></td><td>Weekly PM Digest</td><td><span class="status-pill errored">ERRORED</span></td><td>Sched · Mon 9:00</td><td>2m ago</td><td>Jira 429</td><td>Ab</td><td>v0.1</td><td>⋯</td></tr>
+                <tr><td><input type="checkbox" disabled></td><td>P1 Bug Triage</td><td><span class="status-pill live">LIVE</span></td><td>Event · Jira</td><td>11m ago</td><td>OK · 3 acts</td><td>Ab</td><td>v1.4</td><td>⋯</td></tr>
+                <tr><td><input type="checkbox" disabled></td><td>Standup → Notion</td><td><span class="status-pill live">LIVE</span></td><td>Sched · daily</td><td>4h ago</td><td>OK</td><td>Sa</td><td>v0.3</td><td>⋯</td></tr>
+                <tr><td><input type="checkbox" disabled></td><td>Compliance docs</td><td><span class="status-pill paused">PAUSED</span></td><td>Sched · weekly</td><td>3d ago</td><td>OK</td><td>Sa</td><td>v0.2</td><td>⋯</td></tr>
+                <tr><td><input type="checkbox" disabled></td><td>New PR → Slack</td><td><span class="status-pill draft">DRAFT</span></td><td>Webhook</td><td>—</td><td>—</td><td>Ab</td><td>v0.1</td><td>⋯</td></tr>
+                <tr><td><input type="checkbox" disabled></td><td>Quarterly OKR</td><td><span class="status-pill live">LIVE</span></td><td>Manual</td><td>last wk</td><td>OK</td><td>Me</td><td>v0.7</td><td>⋯</td></tr>
+              </tbody>
+            </table>
+            <div class="meta" style="margin-top: 8px;">Bulk: Pause · Resume · Archive · Delete</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> table view = scannable for power users with many workflows. Status pills + last run = at-a-glance health. Search and filters keep it usable past 20 workflows.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">Row<br>meatball</div></div>
+
+    <div class="flow-screen">
+      <div class="screen-meta"><span class="screen-num">E.2</span><span class="screen-title">Row meatball menu</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/workflows</span></div>
+        <div class="app-shell">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item active">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div style="padding: 12px; position: relative;">
+            <div style="font-size: 16px; font-weight: 700; margin-bottom: 8px;">Workflows</div>
+            <div style="border: 1px dashed var(--line-soft); padding: 6px; border-radius: 4px; font-size: 10px;">
+              Weekly PM Digest · <span class="status-pill errored">ERRORED</span>
+            </div>
+            <div style="position: absolute; top: 48px; right: 40px; background: white; border: 1px dashed var(--ink); border-radius: 4px; padding: 4px; font-size: 10px; box-shadow: 4px 4px 0 rgba(0,0,0,0.05);">
+              <div style="padding: 3px 8px;">Open</div>
+              <div style="padding: 3px 8px;">Run now</div>
+              <div style="padding: 3px 8px;">Pause</div>
+              <div style="padding: 3px 8px; color: var(--violet); font-weight: 700;">Edit via chat</div>
+              <div style="padding: 3px 8px;">Duplicate</div>
+              <div style="padding: 3px 8px;">Versions</div>
+              <div style="padding: 3px 8px;">Archive</div>
+              <div style="padding: 3px 8px; color: var(--red);">Delete</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> "Edit via chat" = consistent edit pattern across all workflow surfaces. PM never learns a different editing UI.</div>
+    </div>
+
+    <div class="flow-arrow"><svg viewBox="0 0 70 24" fill="none"><line x1="0" y1="12" x2="55" y2="12" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/><polyline points="50,5 65,12 50,19" stroke="#8c8c8c" stroke-width="2" fill="none"/></svg><div class="arrow-label">First-time<br>alt</div></div>
+
+    <div class="flow-screen">
+      <div class="screen-meta"><span class="screen-num">E.3</span><span class="screen-title">Empty state · first-time</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">pipeshub.app/workflows</span></div>
+        <div class="app-shell">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item active">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas centered" style="min-height: 280px;">
+            <div style="text-align: center;">
+              <div style="font-size: 18px; font-weight: 700; margin-bottom: 6px;">No workflows yet</div>
+              <div style="font-size: 11px; color: #666; max-width: 240px; margin: 0 auto 14px;">Describe an automation in chat and I'll build it.</div>
+              <div class="btn green big">Start a workflow →</div>
+              <div class="meta" style="margin-top: 6px;">Opens chat in Workflow Builder mode.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> empty state nudges directly into Workflow Builder mode — no dead end. Users get one CTA and it leads to the place they need to be.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ FLOW F -->
+<section class="flow" id="flow-f">
+  <h2>Flow F · Scoped Chat (Connectors + Collections)</h2>
+  <p class="flow-intro">A capability that carries over from the OS product: PM can scope a chat to a specific connector (e.g., chat only with Slack) or a specific collection (e.g., chat only inside Engineering folder). Triggered via the <strong>app drawer</strong> in the composer (the grid icon). The drawer has two tabs: <strong>Connectors</strong> and <strong>Collections</strong>. Once selected, a scope chip appears near the input and the chat is constrained to that source.</p>
+
+  <div class="flow-strip">
+
+    <!-- Two entry tabs stacked -->
+    <div class="branch-stack wide">
+      <div class="flow-screen wide">
+        <div class="screen-meta"><span class="screen-num">F.0a · Connectors tab</span><span class="screen-title">App drawer · scope by connector</span></div>
+        <div class="frame">
+          <div class="browser-bar"><span class="url">acme.pipeshub.app/chat/c-c12</span></div>
+          <div class="app-shell">
+            <div class="sidebar">
+              <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+              <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+            </div>
+            <div class="canvas" style="position: relative;">
+              <div class="msg ai">
+                <div class="msg-label">Pipeshub</div>
+                <div style="font-size: 10px;">Hey 👋 What do you want to chat about?</div>
+              </div>
+              <div style="flex: 1"></div>
+              <div class="app-drawer">
+                <div class="app-drawer-tabs">
+                  <div class="app-drawer-tab active">Connectors</div>
+                  <div class="app-drawer-tab">Collections</div>
+                </div>
+                <div class="app-drawer-list">
+                  <div class="app-drawer-item"><span class="icon-box">S</span>Slack · DADA workspace</div>
+                  <div class="app-drawer-item"><span class="icon-box">S</span>Slack · MotionHQ workspace</div>
+                  <div class="app-drawer-item"><span class="icon-box">J</span>Jira · motion-hq</div>
+                  <div class="app-drawer-item"><span class="icon-box">G</span>Google Drive</div>
+                  <div class="app-drawer-item"><span class="icon-box">N</span>Notion</div>
+                  <div class="app-drawer-item"><span class="icon-box">H</span>GitHub</div>
+                  <div class="meta" style="padding: 4px 6px;">+ 9 more</div>
+                </div>
+              </div>
+              <div class="composer">
+                <div class="input-row">
+                  <span class="mode-pill active">Chat ▾</span>
+                  <input class="input-field" placeholder="Ask anything..." disabled>
+                  <span class="send-btn">↑</span>
+                </div>
+                <div class="ctrl-row">
+                  <span style="flex:1"></span>
+                  <span class="icon-mini" style="border-color: var(--green); color: var(--green); background: var(--green-soft);">G</span><span class="icon-mini">W</span><span class="icon-mini">@</span><span class="icon-mini">M</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="evidence"><strong>Why:</strong> existing OS behavior we carried over. PM clicks the <strong>G</strong> (grid / app drawer) icon — drawer opens with Connectors tab pre-selected. Pick any connector to scope the chat to it.</div>
+      </div>
+
+      <div class="flow-screen wide">
+        <div class="screen-meta"><span class="screen-num">F.0b · Collections tab</span><span class="screen-title">App drawer · scope by collection</span></div>
+        <div class="frame">
+          <div class="browser-bar"><span class="url">acme.pipeshub.app/chat/c-c12</span></div>
+          <div class="app-shell">
+            <div class="sidebar">
+              <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+              <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+            </div>
+            <div class="canvas" style="position: relative;">
+              <div class="msg ai">
+                <div class="msg-label">Pipeshub</div>
+                <div style="font-size: 10px;">Hey 👋 What do you want to chat about?</div>
+              </div>
+              <div style="flex: 1"></div>
+              <div class="app-drawer">
+                <div class="app-drawer-tabs">
+                  <div class="app-drawer-tab">Connectors</div>
+                  <div class="app-drawer-tab active">Collections</div>
+                </div>
+                <div class="app-drawer-list">
+                  <div class="app-drawer-item"><span class="icon-box">E</span>Engineering · 12 folders · 47 files</div>
+                  <div class="app-drawer-item"><span class="icon-box">M</span>Marketing · 8 folders · 23 files</div>
+                  <div class="app-drawer-item"><span class="icon-box">P</span>Product Strategy · 5 folders</div>
+                  <div class="app-drawer-item"><span class="icon-box">C</span>Compliance · 3 folders · 14 files</div>
+                  <div class="app-drawer-item"><span class="icon-box">+</span>Create new collection</div>
+                </div>
+              </div>
+              <div class="composer">
+                <div class="input-row">
+                  <span class="mode-pill active">Chat ▾</span>
+                  <input class="input-field" placeholder="Ask anything..." disabled>
+                  <span class="send-btn">↑</span>
+                </div>
+                <div class="ctrl-row">
+                  <span style="flex:1"></span>
+                  <span class="icon-mini" style="border-color: var(--green); color: var(--green); background: var(--green-soft);">G</span><span class="icon-mini">W</span><span class="icon-mini">@</span><span class="icon-mini">M</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="evidence"><strong>Why:</strong> same drawer, second tab. Switch to Collections to scope by a folder/group of files instead of a whole connector — useful for "ask within this project's docs only".</div>
+      </div>
+    </div>
+
+    <div class="flow-arrow merge">
+      <svg viewBox="0 0 80 100" fill="none">
+        <path d="M 0 20 Q 40 20 40 50 Q 40 80 0 80" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="40" y1="50" x2="68" y2="50" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="4 3"/>
+        <polyline points="62,44 76,50 62,56" stroke="#8c8c8c" stroke-width="2" fill="none"/>
+      </svg>
+      <div class="arrow-label">User picks<br>a source</div>
+    </div>
+
+    <!-- F.1 Scope applied, chat begins -->
+    <div class="flow-screen wide">
+      <div class="screen-meta"><span class="screen-num">F.1</span><span class="screen-title">Scope chip applied · chat constrained to source</span></div>
+      <div class="frame">
+        <div class="browser-bar"><span class="url">acme.pipeshub.app/chat/c-c12</span></div>
+        <div class="app-shell with-right">
+          <div class="sidebar">
+            <div class="sb-logo">P</div><div class="sb-item">+ New</div><div class="sb-item active">Chat</div><div class="sb-item">All<br>Recs</div><div class="sb-item">Work-<br>flows</div><div class="sb-item">Notif</div>
+            <div class="sb-spacer"></div><div class="sb-org">Acme</div>
+          </div>
+          <div class="canvas">
+            <div style="display: flex; gap: 4px; margin-bottom: 4px;">
+              <span class="scope-chip">📎 Slack · DADA workspace · #pm-updates <span class="x">✕</span></span>
+            </div>
+            <div class="msg user">What did Sarah say about Q4 pricing last week?</div>
+            <div class="msg ai">
+              <div class="msg-label">Pipeshub · Slack-scoped</div>
+              <div style="font-size: 10px;">Sarah posted in <strong>#pm-updates</strong> on Thu about the Q4 pricing review<span class="citation">1</span>. Key points: bundle pricing test in EMEA, 12% bump on Enterprise SKU<span class="citation">2</span>.</div>
+              <div class="artefact-inline">
+                <div class="a-icon">💬</div>
+                <div class="a-body">
+                  <div class="a-title">Slack thread · Q4 pricing</div>
+                  <div class="a-meta">8 messages · 3 participants</div>
+                </div>
+                <div class="a-actions">
+                  <div class="btn secondary tiny">Open</div>
+                </div>
+              </div>
+            </div>
+            <div style="flex: 1"></div>
+            <div class="composer">
+              <div class="input-row">
+                <span class="mode-pill active">Chat ▾</span>
+                <input class="input-field" placeholder="Ask within Slack only..." disabled>
+                <span class="send-btn">↑</span>
+              </div>
+              <div class="ctrl-row">
+                <span class="meta">Scope: Slack · DADA</span>
+                <span style="flex:1"></span>
+                <span class="icon-mini" style="border-color: var(--green); color: var(--green); background: var(--green-soft);">G</span><span class="icon-mini">W</span><span class="icon-mini">@</span><span class="icon-mini">M</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-panel">
+            <h4>Progress</h4>
+            <div class="rp-section">
+              <div class="rp-line done">Search Slack</div>
+              <div class="rp-line done">Read thread</div>
+              <div class="rp-line done">Summarize</div>
+            </div>
+            <h4>Connectors</h4>
+            <span class="rp-chip live">Slack · DADA</span>
+            <span class="meta" style="margin-top: 4px;">Other connectors not used (scoped)</span>
+            <h4>Actions</h4>
+            <div class="rp-mono">slack.search<br>slack.read_thread<br>summarize.md</div>
+            <h4>Files</h4>
+            <div class="meta">Slack thread · Q4 pricing</div>
+          </div>
+        </div>
+      </div>
+      <div class="evidence"><strong>Why:</strong> scope chip is dismissible (✕) — user can remove it to widen the search. Right panel makes the constraint explicit ("Other connectors not used"). Same Progress / Connectors / Actions / Files panel structure — consistency.</div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
